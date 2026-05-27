@@ -1,0 +1,66 @@
+/* Page */
+.modernPage {
+    background: linear-gradient(to right, #f5f7fa, #e4ecf7);
+}
+
+/* Header */
+.modernHeader {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 0.5rem 1rem;
+}
+
+.logo {
+    margin-right: 10px;
+}
+
+.headerTitle {
+    font-weight: 600;
+    color: #1a2b49;
+}
+
+/* Cards */
+.filterCard, .tableCard {
+    background: #ffffff;
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Layout */
+.filterRow {
+    gap: 1rem;
+}
+
+.inputBox {
+    min-width: 220px;
+}
+
+/* Button */
+.goButton {
+    height: 40px;
+    border-radius: 8px;
+}
+
+/* Table */
+.modernTable {
+    margin-top: 1rem;
+    min-width: 900px; /* 🔥 forces horizontal scroll on mobile */
+}
+
+.tableRow:hover {
+    background-color: #f0f6ff;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .filterCard, .tableCard {
+        margin: 0.5rem;
+        padding: 1rem;
+    }
+
+    .modernTable {
+        min-width: 900px;
+    }
+}

@@ -1,0 +1,35 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!--
+        Custom Dialog instead of SelectDialog.
+        SelectDialog always renders a search bar – cannot be removed.
+        Dialog + List gives full control with no search bar.
+    -->
+    <Dialog
+        id="lgortDialog"
+        title="Select Storage Location"
+        contentWidth="420px"
+        contentHeight="60%"
+        stretch="{= ${device>/system/phone} }">
+
+        <content>
+            <List
+                id="lgortList"
+                mode="SingleSelectMaster"
+                selectionChange="onLgortListSelect"
+                noDataText="No Storage Locations Found"
+                growing="true"
+                growingThreshold="50">
+                <!-- items bound programmatically in onValueHelpLgort -->
+            </List>
+        </content>
+
+        <endButton>
+            <Button text="Cancel" press="onLgortCancel"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

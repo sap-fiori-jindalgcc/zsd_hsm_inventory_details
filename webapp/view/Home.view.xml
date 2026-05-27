@@ -1,0 +1,151 @@
+<mvc:View
+    controllerName="hsm.zsdhsminventorydetails.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page id="page" class="modernPage">
+
+        <!-- HEADER -->
+        <customHeader>
+            <Bar class="modernHeader">
+                <contentLeft>
+                    <HBox alignItems="Center">
+                        <Image id="companyLogo" height="36px" class="logo"/>
+                        <Title text="HSM Inventory Details" level="H2" class="headerTitle"/>
+                    </HBox>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <!-- FILTER -->
+            <VBox class="filterCard">
+                <HBox class="filterRow" alignItems="End" wrap="Wrap">
+
+                    <VBox class="inputBox">
+                        <Label text="Storage Location (LGORT)" required="true"/>
+
+                        <Input
+                            id="idLgort"
+                            placeholder="Enter or Select LGORT"
+                            showValueHelp="true"
+                            showSuggestion="true"
+                            suggest="onSuggestLgort"
+                            suggestionItemSelected="onLgortSuggestionSelected"
+                            valueHelpRequest="onValueHelpLgort"
+                            submit="onGoPress"
+                            width="280px">
+
+                            <suggestionColumns>
+                                <Column width="90px">
+                                    <Label text="LGORT"/>
+                                </Column>
+                                <Column>
+                                    <Label text="Description"/>
+                                </Column>
+                            </suggestionColumns>
+
+                        </Input>
+                    </VBox>
+
+                    <Button
+                        text="Go"
+                        type="Emphasized"
+                        press="onGoPress"
+                        class="goButton"/>
+
+                </HBox>
+            </VBox>
+
+            <!-- TABLE -->
+            <VBox class="tableCard">
+
+                <Toolbar class="tableToolbar">
+                    <Title text="Inventory Data" level="H3"/>
+                    <ToolbarSpacer/>
+
+                    <!-- Totals — bound to inventory JSONModel -->
+                    <Text
+                        text="{inventory>/totalBatch}"
+                        class="summaryText"/>
+                    <Text
+                        text="{inventory>/totalQty}"
+                        class="summaryText"
+                        style="margin-left:16px;"/>
+
+                    <!-- Export button — enabled only after data loads -->
+                    <Button
+                        id="idExportBtn"
+                        icon="sap-icon://excel-attachment"
+                        tooltip="Export to Excel"
+                        type="Transparent"
+                        enabled="false"
+                        press="onExportToExcel"
+                        style="margin-left:12px;"/>
+
+                </Toolbar>
+
+                <ScrollContainer horizontal="true" vertical="false" width="100%">
+
+                    <!-- ✅ Bound to JSONModel — all 9999 rows loaded at once,
+                         growing is client-side so More never stops early -->
+                    <Table
+                       id="idInventoryTable"
+                       class="modernTable"
+                       items="{inventory>/items}"
+                       noDataText="No inventory data available">
+
+                        <columns>
+
+                            <Column width="150px">
+                                <Text text="Batch ID"/>
+                            </Column>
+
+                            <Column width="150px">
+                                <Text text="Batch Thickness"/>
+                            </Column>
+
+                            <Column width="150px">
+                                <Text text="Batch Width"/>
+                            </Column>
+
+                            <Column width="200px">
+                                <Text text="Batch Internal Grade"/>
+                            </Column>
+
+                            <Column width="150px">
+                                <Text text="Batch Weight (MT)"/>
+                            </Column>
+
+                            <Column width="220px">
+                                <HBox alignItems="Center">
+                                    <Text text="Storage Bin"/>
+                                </HBox>
+                            </Column>
+
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{inventory>Charg}"/>
+                                    <Text text="{inventory>VThickness}"/>
+                                    <Text text="{inventory>VWidth}"/>
+                                    <Text text="{inventory>VIntGrade}"/>
+                                    <Text text="{inventory>TotalQty}"/>
+                                    <Text text="{inventory>VStBin}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+
+                </ScrollContainer>
+
+            </VBox>
+
+        </content>
+    </Page>
+</mvc:View>
